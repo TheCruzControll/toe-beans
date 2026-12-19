@@ -1,0 +1,81 @@
+@font-face{font-family:"TB Lora";src:url(../assets/fonts/Lora_400Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"TB Sans";src:url(../assets/fonts/SansDM.woff) format("woff");font-display:swap}
+@font-face{font-family:"TB Mono";src:url(../assets/fonts/Mono.woff) format("woff");font-display:swap}
+.tb {
+  --tb-paper: #FCFCFA;
+  --tb-surface: #FFFFFF;
+  --tb-soft: #F1F2F5;
+  --tb-ink: #191A1F;
+  --tb-body: #30343E;
+  --tb-quiet: #565967;
+  --tb-line: #E2E3E8;
+  --tb-edge: #838691;
+  --tb-blue: #214ED6;
+  --tb-on-blue: #FFFFFF;
+  --tb-wash: #E9EFFF;
+  --tb-bean: #EE4174;
+  --tb-honey: #FFBB3D;
+  --tb-positive: #146943;
+  --tb-negative: #B12F44;
+  --tb-caution: #85510B;
+  --tb-font-display: "TB Lora",Georgia,serif;
+  --tb-font-sans: "TB Sans",system-ui,sans-serif;
+  --tb-font-mono: "TB Mono",monospace;
+  --tb-space-0: 0px;
+  --tb-space-1: 4px;
+  --tb-space-2: 8px;
+  --tb-space-3: 12px;
+  --tb-space-4: 16px;
+  --tb-space-5: 20px;
+  --tb-space-6: 24px;
+  --tb-space-7: 32px;
+  --tb-space-8: 40px;
+  --tb-space-9: 48px;
+  --tb-space-10: 64px;
+  --tb-space-11: 80px;
+  --tb-space-12: 96px;
+  --tb-radius-small: 8px;
+  --tb-radius-field: 14px;
+  --tb-radius-panel: 24px;
+  --tb-radius-sheet: 32px;
+  --tb-radius-dialog: 44px;
+  --tb-radius-pill: 999px;
+  --tb-motion-press: 120ms;
+  --tb-motion-shift: 180ms;
+  --tb-motion-enter: 260ms;
+  --tb-motion-exit: 180ms;
+  --tb-motion-glide: 260ms;
+  --tb-motion-ease: cubic-bezier(.23,1,.32,1);
+  --tb-motion-spring: cubic-bezier(.34,1.23,.64,1);
+  --tb-motion-leave: cubic-bezier(.215,.61,.355,1);
+  --tb-motion-slide: cubic-bezier(.65,0,.35,1);
+  color-scheme: light;
+}
+.tb[data-tb-theme="dark"],.tb [data-tb-theme="dark"] {
+  --tb-paper: #17181D;
+  --tb-surface: #23242C;
+  --tb-soft: #2E303A;
+  --tb-ink: #F7F7F2;
+  --tb-body: #E1E2EA;
+  --tb-quiet: #B9BCCB;
+  --tb-line: #40424C;
+  --tb-edge: #9094A3;
+  --tb-blue: #9BB5FF;
+  --tb-on-blue: #111F49;
+  --tb-wash: #25335A;
+  --tb-bean: #FF80A4;
+  --tb-honey: #FFCE69;
+  --tb-positive: #7CE0B0;
+  --tb-negative: #FF99AB;
+  --tb-caution: #F3CA79;
+  color-scheme: dark;
+}
+.tb-hero {font: 400 6.25rem/1.02 var(--tb-font-display); letter-spacing: -0.063em;}
+.tb-title {font: 400 3.5rem/1.07 var(--tb-font-display); letter-spacing: -0.052em;}
+.tb-heading {font: 400 2.25rem/1.14 var(--tb-font-display); letter-spacing: -0.043em;}
+.tb-subheading {font: 400 1.5rem/1.22 var(--tb-font-display); letter-spacing: -0.036em;}
+.tb-lead {font: 400 1.25rem/1.46 var(--tb-font-sans); letter-spacing: -0.024em;}
+.tb-body {font: 400 1rem/1.5 var(--tb-font-sans); letter-spacing: -0.016em;}
+.tb-control {font: 400 0.9375rem/1.32 var(--tb-font-sans); letter-spacing: -0.012em;}
+.tb-note {font: 400 0.875rem/1.46 var(--tb-font-sans); letter-spacing: -0.008em;}
+.tb-label {font: 400 0.75rem/1.4 var(--tb-font-mono); letter-spacing: 0.045em; text-transform: uppercase;}

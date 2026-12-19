@@ -1,0 +1,27 @@
+/* Optional bridge for shadcn-style themes that accept complete CSS color values.
+   Load after your app theme and toe-beans-ui/styles.css. Apply both classes on the same element. */
+.tb.tb-shadcn {
+  --background: var(--tb-paper);
+  --foreground: var(--tb-ink);
+  --card: var(--tb-surface);
+  --card-foreground: var(--tb-ink);
+  --popover: var(--tb-surface);
+  --popover-foreground: var(--tb-ink);
+  --primary: var(--tb-blue);
+  --primary-foreground: var(--tb-on-blue);
+  --secondary: var(--tb-soft);
+  --secondary-foreground: var(--tb-body);
+  --muted: var(--tb-soft);
+  --muted-foreground: var(--tb-quiet);
+  --accent: var(--tb-wash);
+  --accent-foreground: var(--tb-blue);
+  --destructive: var(--tb-negative);
+  --destructive-foreground: var(--tb-paper);
+  --border: var(--tb-line);
+  --input: var(--tb-edge);
+  --ring: var(--tb-blue);
+  --radius: var(--tb-radius-field);
+  --font-sans: var(--tb-font-sans);
+  --font-serif: var(--tb-font-display);
+  --font-mono: var(--tb-font-mono);
+}
