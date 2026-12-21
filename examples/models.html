@@ -1,0 +1,127 @@
+<!doctype html>
+<html class="tb" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model studies · Toe Beans</title>
+<link rel="icon" href="./favicon.svg">
+<link rel="stylesheet" href="./toe-beans.css">
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1160px;padding:clamp(20px,4vw,60px);font:16px/1.5 var(--tb-font-sans);color:var(--tb-ink);background:var(--tb-paper)}
+button{appearance:none;cursor:pointer;color:inherit;font:inherit;border:0;background:transparent;touch-action:manipulation}
+header,nav,.controls,.sizes,.brand{display:flex;align-items:center;gap:10px}
+header,.controls{justify-content:space-between}
+.brand{font:26px var(--tb-font-display);letter-spacing:-.05em}
+header a{font-size:14px;color:var(--tb-blue)}
+main{margin:clamp(28px,6vw,80px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,34%);gap:6%;align-items:center}
+h1{font:400 clamp(36px,4.2vw,54px)/1.08 var(--tb-font-display);letter-spacing:-.055em;margin:8px 0 16px;text-wrap:balance}
+p{margin:0;color:var(--tb-body)}
+#stage{background:var(--tb-surface);display:grid;place-items:center;border:1px solid var(--tb-line);border-radius:var(--tb-radius-sheet);aspect-ratio:1.14;overflow:hidden;position:relative}
+#object:before{content:"";position:absolute;z-index:-1;width:68%;height:11%;top:80%;background:radial-gradient(ellipse,#4067e03b,transparent 70%);filter:blur(5px)}
+#object{position:relative;z-index:1;display:grid;place-items:center;width:min(var(--size,240px),100%);aspect-ratio:1}
+#object>*{width:100%;height:100%;object-fit:contain;grid-area:1/1}
+#object>*[hidden]{display:none}
+#stage.large{aspect-ratio:1}
+.controls{flex-wrap:wrap;margin-top:16px}
+.controls button{min-height:44px;font-size:14px;border-radius:30px;padding:8px 15px}
+.sizes{gap:1px;padding:3px;border:1px solid var(--tb-line);border-radius:32px}
+.sizes button[aria-pressed=true]{background:var(--tb-ink);color:var(--tb-paper)}
+#mode{color:var(--tb-blue)}
+#id,dt{font:13px/1.45 var(--tb-font-mono);color:var(--tb-quiet)}
+dl{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;margin:30px 0}
+dd{margin:0;font-variant-numeric:tabular-nums}
+nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+nav button{display:grid;place-items:center;min-height:46px;border:1px solid transparent;border-radius:14px;padding:4px}
+nav button[aria-pressed=true]{border-color:var(--tb-blue);background:var(--tb-wash)}
+nav img{width:100%;aspect-ratio:1;object-fit:contain}
+button:focus-visible,a:focus-visible{outline:2px solid var(--tb-blue);outline-offset:3px}
+@media(hover:hover){button:hover{background:var(--tb-soft)}}
+@media(max-width:760px){
+ body{max-width:530px}main{grid-template-columns:1fr;gap:24px}
+ dl{margin:16px 0}.controls{margin-top:10px}.controls button{padding:6px 11px}
+ h1{margin:5px 0 10px}nav{margin-top:20px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="./mark.svg" width="34" height="34" alt="">Toe Beans</div>
+  <a href="https://github.com/TheCruzControll/toe-beans/tree/main/models">Model guide ↗</a>
+</header>
+<main>
+  <section aria-label="Model preview">
+    <div id="stage"><div id="object">
+      <img src="./loCats.png" alt="Yuzu and Boh Boh">
+      <canvas hidden aria-hidden="true"></canvas>
+    </div></div>
+    <div class="controls">
+      <div class="sizes" role="group" aria-label="Maximum size">
+        <button aria-pressed="false">96 px</button><button aria-pressed="true">240 px</button><button aria-pressed="false">640 px</button>
+      </div>
+      <button id="mode">Show poster</button>
+    </div>
+  </section>
+  <section>
+    <div aria-live="polite">
+      <span id="id"></span><h1>Yuzu and Boh Boh</h1>
+      <p></p>
+      <dl><dt>Triangles</dt><dd id="tri"></dd><dt>Source texture</dt><dd id="tex"></dd></dl>
+    </div>
+    <nav aria-label="Models"></nav>
+  </section>
+</main>
+<script type="module">
+  const $=selector=>document.querySelector(selector)
+  const catalog=await fetch('./catalog.json').then(r=>r.json())
+  const canvas=$('canvas'), poster=$('#object img')
+  let model='loCats', stop, still=false
+  const {mountModel}=await import('./toe-beans-models.mjs').catch(()=>({}))
+  function preview() {
+    stop?.()
+    poster.hidden=false
+    canvas.hidden=true
+    if(!still && mountModel) {
+      try {
+        stop=mountModel(canvas, model)
+        poster.hidden=true
+        canvas.hidden=false
+      } catch { still=true }
+    }
+    $('#mode').textContent=still?'Show model':'Show poster'
+    $('#mode').hidden=!mountModel
+  }
+  function choose(id) {
+    model=id
+    const info=catalog[id]
+    $('#id').textContent=id+'.glb'
+    $('h1').textContent=poster.alt=info.name
+    poster.src=info.poster
+    $('p').textContent=info.description
+    $('#tex').textContent=info.texture.join(' × ')+' px'
+    $('#tri').textContent=info.triangles.toLocaleString('en-US')
+    for(const item of $('nav').children) item.setAttribute('aria-pressed',item.value===id)
+    preview()
+  }
+  for(const [id,info] of Object.entries(catalog)){
+    if(!info.animated)continue
+    const button=document.createElement('button')
+    button.value=id
+    button.setAttribute('aria-label',info.name)
+    const image=new Image()
+    image.src=info.poster
+    image.alt=''
+    button.append(image)
+    button.onclick=()=>choose(id)
+    $('nav').append(button)
+  }
+  for(const button of $('.sizes').children)button.onclick=()=>{
+    for(const other of $('.sizes').children)other.setAttribute('aria-pressed',other===button)
+    const size=parseInt(button.textContent)
+    $('#object').style.setProperty('--size',size+'px')
+    $('#stage').classList.toggle('large',size===640)
+  }
+  $('#mode').onclick=()=>{still=!still;preview()}
+  choose(model)
+</script>
+</body></html>

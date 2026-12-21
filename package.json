@@ -1,6 +1,6 @@
 {
   "name": "toe-beans-ui",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Niko Cruz’s design system for React and static sites",
   "private": true,
   "type": "module",
@@ -18,7 +18,9 @@
     "dist",
     "static.mjs",
     "static.d.ts",
-    "THIRD-PARTY.txt"
+    "THIRD-PARTY.txt",
+    "models",
+    "AGENTS.md"
   ],
   "exports": {
     ".": {
@@ -47,13 +49,17 @@
     "./fonts/*": "./assets/fonts/*",
     "./identity/favicon-light.svg": "./dist/identity/favicon-light.svg",
     "./identity/favicon-night.svg": "./dist/identity/favicon-night.svg",
-    "./palette.json": "./dist/palette.json"
+    "./palette.json": "./dist/palette.json",
+    "./models/*.glb": "./dist/models/*.glb",
+    "./models/catalog.json": "./dist/models/catalog.json",
+    "./models/style.json": "./models/style.json"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "tsc --noEmit",
     "test": "npm run build && node --test tests/*.mjs",
-    "verify": "npm test && git diff --exit-code -- dist ui/icons.json && node scripts/verify-tree.mjs"
+    "verify": "npm test && git diff --exit-code -- dist ui/icons.json && node scripts/verify-tree.mjs",
+    "demo:models": "node scripts/model-demo.mjs"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -69,8 +75,9 @@
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "esbuild": "0.28.0",
-    "typescript": "5.9.3",
+    "gltf-validator": "2.0.0-dev.3.10",
     "react": "19.2.6",
-    "react-dom": "19.2.6"
+    "react-dom": "19.2.6",
+    "typescript": "5.9.3"
   }
 }

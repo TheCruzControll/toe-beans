@@ -30,3 +30,4 @@ const dts=read(decl).replace(/import paths from ['"]\.\/icons.json['"];/,
   'declare const paths: Record<'+keys.map(k=>JSON.stringify(k)).join(' | ')+',string>;')
 if(dts.includes('./icons.json')) throw new Error('Missing icon declarations')
 fs.writeFileSync(decl,dts)
+await import('./build-models.mjs')

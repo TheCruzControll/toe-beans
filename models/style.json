@@ -1,0 +1,25 @@
+{
+  "name": "Toe Beans",
+  "look": "Soft painted textures on crisp, low-poly silhouettes. Late PS1 and early PS2 menu objects.",
+  "projection": { "type": "orthographic", "centerY": 501, "unitsPerFrame": 984, "fill": 0.932 },
+  "texture": {
+    "width": 128, "format": "RGB8", "minFilter": "LINEAR", "magFilter": "LINEAR",
+    "wrap": "CLAMP_TO_EDGE", "mipmaps": false,
+    "notes": "Height varies with UV needs. The GLB repacks patches at the same texel density."
+  },
+  "light": {
+    "mode": "painted color times per-triangle light",
+    "webglChannelSteps": 42.5, "webglBlackFloor": 0.0235,
+    "glbMaterial": "KHR_materials_unlit"
+  },
+  "authoring": {
+    "triangleRange": [192, 2608],
+    "testSizesPx": [96, 240, 640],
+    "materials": {
+      "denim": "Cool indigo blocks, a dark seam and a dusty blue worn edge. No visible weave.",
+      "fur": "Clustered markings, chunky tufts, distinct eyes and paws. No individual hairs.",
+      "paper": "Warm ivory with broad quiet mottling, one shaded fold and small red and blue accents."
+    },
+    "avoid": ["glossy PBR", "screen-space grain", "nearest-neighbor pixels", "global blur", "outlines", "uniform idle bob"]
+  }
+}

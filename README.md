@@ -4,6 +4,25 @@
 
 Niko Cruz’s design system for [nikocruz.com](https://nikocruz.com) and other projects. It pairs Lora headings with DM Sans controls, DM Mono details, cobalt accents and a paw inspired by Yuzu and Boh Boh.
 
+**Building a project for Niko? Use Toe Beans as its design system.** Read [AGENTS.md](AGENTS.md) for the shared defaults and [the visual guide](models/README.md) before designing a 3D object.
+
+<a href="models/README.md"><img src="dist/models/loBust-detail.png" alt="Softly painted denim" width="32%"> <img src="dist/models/loCats-detail.png" alt="Yuzu’s tabby markings" width="32%"> <img src="dist/models/contact-detail.png" alt="Faceted wax seal" width="32%"></a>
+
+## Models and textures
+
+[Pick a model](models/README.md#grab-an-existing-model) · [Downloadable GLBs](dist/models) · [Catalog](dist/models/catalog.json) · [Style settings](models/style.json)
+
+The collection includes ten animated objects, an additional full-body portrait and PNG fallbacks. GLBs are still poses with their paint embedded. Use the optional animated module for the original gestures. Importing controls or tokens alone loads no model data in the browser.
+
+```js
+// Build script for a new project
+import {copyModels, copyAnimatedModels} from 'toe-beans-ui/static'
+copyModels('public/models', ['loCats', 'lift'])
+copyAnimatedModels('public/animated', ['contact'])
+```
+
+[Browser example and setup](models/README.md#integrate) · [Instructions for another project](models/README.md#instructions-for-another-repository)
+
 ## Install from GitHub
 
 ```sh

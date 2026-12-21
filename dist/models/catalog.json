@@ -1,0 +1,209 @@
+{
+  "loCats": {
+    "name": "Yuzu and Boh Boh",
+    "scope": "portrait",
+    "description": "Yuzu washes a paw. Boh Boh yawns.",
+    "triangles": 1156,
+    "texture": [
+      128,
+      256
+    ],
+    "yaw": 1,
+    "pitch": 1,
+    "file": "loCats.glb",
+    "poster": "loCats.png",
+    "animated": true,
+    "parts": [
+      "Yuzu",
+      "Boh Boh"
+    ]
+  },
+  "loBust": {
+    "name": "Niko in denim",
+    "scope": "portrait",
+    "description": "Look, nod and wink.",
+    "triangles": 931,
+    "texture": [
+      128,
+      256
+    ],
+    "yaw": 8,
+    "pitch": 2,
+    "file": "loBust.glb",
+    "poster": "loBust.png",
+    "animated": true,
+    "parts": [
+      "Jacket",
+      "Head"
+    ]
+  },
+  "me": {
+    "name": "Niko standing",
+    "scope": "portrait",
+    "description": "Full figure for the detail view.",
+    "triangles": 1693,
+    "texture": [
+      128,
+      256
+    ],
+    "yaw": 0,
+    "pitch": 1,
+    "file": "me.glb",
+    "poster": "me.png",
+    "animated": false,
+    "parts": [
+      "Niko standing"
+    ]
+  },
+  "contact": {
+    "name": "Airmail",
+    "scope": "object",
+    "description": "Open the flap and lift the letter.",
+    "triangles": 1573,
+    "texture": [
+      128,
+      448
+    ],
+    "yaw": -19,
+    "pitch": -13,
+    "file": "contact.glb",
+    "poster": "contact.png",
+    "animated": true,
+    "parts": [
+      "Back",
+      "Letter",
+      "Pocket",
+      "Flap",
+      "Front"
+    ]
+  },
+  "lift": {
+    "name": "Dumbbell",
+    "scope": "object",
+    "description": "Lift from the handle and lower under control.",
+    "triangles": 988,
+    "texture": [
+      128,
+      256
+    ],
+    "yaw": -39,
+    "pitch": -16,
+    "file": "lift.glb",
+    "poster": "lift.png",
+    "animated": true,
+    "parts": [
+      "Dumbbell"
+    ]
+  },
+  "github": {
+    "name": "GitHub laptop",
+    "scope": "brand",
+    "description": "Wake the screen and light the grid.",
+    "triangles": 2608,
+    "texture": [
+      128,
+      452
+    ],
+    "yaw": 25,
+    "pitch": -20,
+    "file": "github.glb",
+    "poster": "github.png",
+    "animated": true,
+    "parts": [
+      "Keyboard",
+      "Display"
+    ]
+  },
+  "postman": {
+    "name": "Postman",
+    "scope": "brand",
+    "description": "Flip and catch a highlight.",
+    "triangles": 192,
+    "texture": [
+      128,
+      256
+    ],
+    "yaw": 28,
+    "pitch": -11,
+    "file": "postman.glb",
+    "poster": "postman.png",
+    "animated": true,
+    "parts": [
+      "Postman"
+    ]
+  },
+  "meta": {
+    "name": "Meta",
+    "scope": "brand",
+    "description": "Ease into a traveling highlight.",
+    "triangles": 1440,
+    "texture": [
+      128,
+      192
+    ],
+    "yaw": -19,
+    "pitch": -8,
+    "file": "meta.glb",
+    "poster": "meta.png",
+    "animated": true,
+    "parts": [
+      "Meta"
+    ]
+  },
+  "blend": {
+    "name": "Blend",
+    "scope": "brand",
+    "description": "Turn the intact mark.",
+    "triangles": 484,
+    "texture": [
+      128,
+      64
+    ],
+    "yaw": -28,
+    "pitch": -7,
+    "file": "blend.glb",
+    "poster": "blend.png",
+    "animated": true,
+    "parts": [
+      "Blend"
+    ]
+  },
+  "sfsu": {
+    "name": "San Francisco State",
+    "scope": "brand",
+    "description": "Sweep light across the lettering.",
+    "triangles": 344,
+    "texture": [
+      128,
+      128
+    ],
+    "yaw": 23,
+    "pitch": -11,
+    "file": "sfsu.glb",
+    "poster": "sfsu.png",
+    "animated": true,
+    "parts": [
+      "San Francisco State"
+    ]
+  },
+  "boris": {
+    "name": "Boris",
+    "scope": "project",
+    "description": "Fan the three cards. Card art belongs to Riot Games.",
+    "triangles": 816,
+    "texture": [
+      128,
+      640
+    ],
+    "yaw": -10,
+    "pitch": -7,
+    "file": "boris.glb",
+    "poster": "boris.png",
+    "animated": true,
+    "parts": [
+      "Card 1",
+      "Card 2",
+      "Card 3"
+    ]
+  }
+}

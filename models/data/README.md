@@ -1,0 +1,9 @@
+# Source model data
+
+These are the exact mesh and texture inputs from [nikocruz.com at afb1d80](https://github.com/TheCruzControll/nikocruz.com/tree/afb1d801785b3afdbd534013b7549431a340e3d8/v2/public). The supported interchange format for other tools is [GLB](../../dist/models). The web renderer uses its own compact format to preserve the original joints, base light and texture coordinates.
+
+- Coordinates have positive X to the right, positive Y down and negative Z toward the viewer. The camera centers on Y = 501. The exporter flips Y and Z and divides by 984. Angles are degrees.
+- The mesh stream is little-endian signed 16-bit integers. Start with the vertex count and UV count. Follow with XYZ triples at 32 units per coordinate, then UV pairs at 32 units per texel for objects or 128 for portraits. Each remaining triangle is seven values, three zero-based position indices, three zero-based UV indices and a face brightness scaled by 256. Shared vertices stay shared within a joint.
+- The two portrait JSON arrays hold yaw, pitch, width, height and a base64 mesh. They share `portraits.rgb`. The full figure uses raw `me.bin` and `me.rgb`. RGB files are tightly packed RGB8, 128 texels per row, top to bottom.
+- Object arrays contain yaw, pitch, width, height, groups, base64 mesh, decoded RGB byte count and base64 sparse paint. A paint record skips a little-endian unsigned 16-bit number of texels, reads an unsigned byte count of colored texels, then copies that many RGB triples. Unwritten pixels are zero. Define part ranges as half-open triangle intervals. Hinges are XYZ coordinates.
+- [Motion](../runtime/motion.js) references group names and some fixed face ranges. Check the named groups in [the exporter](../../scripts/build-models.mjs) when changing topology. New models with no gesture can use the rigid path. Do not repack shading from an exported GLB into this data, since that would bake lighting twice.
