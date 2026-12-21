@@ -18,3 +18,5 @@ export function copyFoundations(directory, {brand = false} = {}) {
   for (const [file, data] of files) writeFileSync(resolve(directory, file), data)
   return [...files.keys()]
 }
+
+export {copyModels, copyAnimatedModels, copyPortfolioModels} from './models/library.mjs'
